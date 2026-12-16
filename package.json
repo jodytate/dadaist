@@ -36,11 +36,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jodytate/dada.git"
+    "url": "git+https://github.com/jodytate/dadaist.git"
   },
-  "homepage": "https://github.com/jodytate/dada",
+  "homepage": "https://github.com/jodytate/dadaist",
   "bugs": {
-    "url": "https://github.com/jodytate/dada/issues"
+    "url": "https://github.com/jodytate/dadaist/issues"
   },
   "dependencies": {
     "commander": "^12.1.0",
