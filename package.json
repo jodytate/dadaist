@@ -22,7 +22,7 @@
     "prepack": "npm test"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "author": "Jody Tate <jody@josephtate.com> (http://josephtate.com)",
   "license": "MIT",
