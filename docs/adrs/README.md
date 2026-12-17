@@ -1,50 +1,24 @@
 # Architecture Decision Records
 
-An Architecture Decision Record (ADR) explains why Dadaist made a significant
-technical choice. Write one when future maintainers would need the reasoning
-to revisit a decision, such as how the library and CLI share behavior.
-Routine fixes and local refactoring rarely need a record.
+An Architecture Decision Record (ADR) explains a significant technical choice
+and the reasoning behind it. Dadaist keeps these records so readers can trace
+how its design evolves.
 
-## Naming
+For example, [ADR-0001](0001-adopt-typescript.md) explains why Dadaist will
+use TypeScript internally while keeping its tutorials and examples in JavaScript.
 
-Use one Markdown file per decision. Start at `0001` and increment the highest
-ADR number by one. Follow the four-digit number with a short, lowercase title
-separated by hyphens, as in `0001-adopt-typescript.md`. The filename is an
-example only. Keep numbers stable and never reuse them.
+## How to read an ADR
 
-## Format
+- **Title** — A short description of the decision.
+- **Status** — Whether the decision is accepted or superseded.
+- **Date** — When the project owner approved the decision.
+- **Context** — The problem, constraints, and alternatives considered.
+- **Decision** — The chosen approach and why it was preferred.
+- **Consequences** — The benefits, costs, and limitations of that choice.
 
-Keep each record brief. Use the title as the first heading, followed by
-status, date, and three sections.
+Records are numbered sequentially, starting at `0001`. When one decision
+replaces another, both records remain available and link to each other.
 
-```markdown
-# ADR-NNNN — Short imperative title
+## Further reading
 
-**Status:** Accepted
-
-**Date:** YYYY-MM-DD
-
-## Context
-
-What problem prompted the decision? Which constraints and alternatives mattered?
-
-## Decision
-
-What did we choose, and why did we prefer it over the alternatives?
-
-## Consequences
-
-What becomes easier or harder? What costs or limitations do we accept?
-```
-
-## Lifecycle
-
-1. **Proposed.** Discuss and draft the decision in ChatGPT. Drafts stay
-   outside the repository.
-2. **Accepted.** The project owner approves the text and hands it to Codex.
-   Codex assigns the next number, records the approval date, and opens a
-   pull request for review against the approved text.
-3. **Superseded.** When a new decision replaces an accepted one, follow the
-   same approval process. In the same pull request, link the new ADR to its
-   predecessor and change the older record's status to **Superseded** with
-   a link to its replacement. Preserve the original file, date, and reasoning.
+Michael Nygard, [Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions), 2011.
