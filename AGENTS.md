@@ -23,7 +23,14 @@ experimental writers.
 
 ## Documentation
 
-- Use clear, concise language. Avoid repeating information.
+- Write public documentation, including ADRs, for people who want to use
+  Dadaist, understand how it works, contribute to it, or learn how it was built.
+- Use clear, conversational language. Follow the tone of the
+  [ADR README](docs/adrs/README.md). Keep the focus on Dadaist and use
+  personal pronouns sparingly.
+- Keep agent instructions in `AGENTS.md`.
+- Review each document for clarity and relevance to its readers. Cut jargon,
+  repetition, and unnecessary explanations or implementation instructions.
 - Describe what the software makes possible without presuming how writers
   will use it or what constitutes a finished work.
 - Verify examples against actual behavior.
