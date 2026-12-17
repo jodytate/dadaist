@@ -48,3 +48,18 @@ This reads the text file, removes stop words, shuffles the remaining terms, and 
 > And here you are a writer, infinitely original and endowed with a sensibility that is charming though beyond the understanding of the vulgar.  
 
 *Motherwell, The Dada Painters and Poets, pg 5*
+
+## Development
+
+Use Node.js 22 or later. From a fresh checkout, run:
+
+```bash
+npm ci
+npm test
+node example.js
+```
+
+`npm test` builds the TypeScript source in `src/` before running the JavaScript tests.
+Run `npm run build` to regenerate the CommonJS files and type declarations in
+`dist/` without running tests. `npm pack` builds and tests the package before
+creating the tarball.

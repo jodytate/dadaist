@@ -1,4 +1,4 @@
-const dada = require('./index.js');
+const dada = require('dadaist');
 
 const words = [
   'a', 'newspaper', 'cuts', 'the', 'poem', 'into', 'shards', 'of', 'chance'
