@@ -22,6 +22,18 @@ experimental writers.
 - Write and run tests appropriate to the change. Explain what you verified
   and flag anything you couldn't check.
 
+## Dependencies
+
+- Before implementing a feature, compare existing npm packages with a
+  straightforward custom implementation. Choose a package only if it offers
+  a meaningful advantage that justifies the added complexity.
+- Consider security, active maintenance, community adoption, documentation,
+  licensing, and compatibility with Dadaist.
+- Review transitive dependencies and known vulnerabilities before adding
+  a package.
+- Avoid abandoned packages and those that duplicate existing functionality.
+- Document the reasons for significant dependency choices.
+
 ## Documentation
 
 - Write public documentation, including ADRs, for people who want to use
