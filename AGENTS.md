@@ -27,6 +27,9 @@ experimental writers.
 - Describe what the software makes possible without presuming how writers
   will use it or what constitutes a finished work.
 - Verify examples against actual behavior.
+- Use author-provided or appropriately sourced literary material in examples,
+  demonstrations, and documentation. Obtain approval before introducing
+  AI-generated creative writing.
 
 ## Approval
 
