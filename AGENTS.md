@@ -16,6 +16,7 @@ experimental writers.
 
 - Agree on an approach before changing implementation code or documentation.
   Explain significant trade-offs and challenge assumptions when appropriate.
+- Distinguish documented facts from assumptions and engineering judgments.
 - Keep changes focused. Avoid unrelated refactoring.
 - Keep literary transformations independent of file handling and user interfaces.
 - Write and run tests appropriate to the change. Explain what you verified
@@ -38,6 +39,20 @@ experimental writers.
   demonstrations, and documentation. Obtain approval before introducing
   AI-generated creative writing.
 
+## References and citations
+
+- Prefer primary, authoritative sources such as official documentation,
+  technical specifications, research papers, and established implementations.
+- Verify that each source supports the claim. Never invent citations or
+  missing details. Link directly to online sources when available and
+  explain their relevance when it’s unclear.
+- Use MLA ninth edition (MLA 9) consistently for literary, historical,
+  scholarly, and technical sources. Keep citations brief and visible
+  alongside the material they support.
+- Include a Works Cited section in documents with substantive research.
+- For reference works, include the contributing author, entry title, and
+  published page numbers when available.
+
 ## Architecture decisions
 
 - Keep proposed ADRs in ChatGPT until the project owner approves the text
@@ -45,6 +60,8 @@ experimental writers.
   PR using the [ADR format](docs/adrs/README.md) and approval date.
 - Use the next four-digit number and a lowercase, hyphenated title in
   `docs/adrs/`. Never reuse a number.
+- Explain why each option was chosen or ruled out. Cite evidence for the
+  decision and link to comparable implementations when relevant.
 - When replacing a decision, mark the previous ADR as superseded and link
   both records in the same PR. Preserve the original file, date, and reasoning.
 
@@ -60,6 +77,10 @@ or publishing to npm.
   `main`. This includes documentation edits.
 - Make atomic commits. Review the diff and run relevant checks before
   opening a pull request.
+- In commit message bodies, use brief references and direct links to issues,
+  ADRs, documentation, or implementations that informed the change. Full MLA
+  citations are optional. Routine changes need citations only when they
+  rely on external material.
 - Use a pull request for every merge into `main`. Summarize the change,
   verification, significant decisions, and AI contributions.
 - Address review feedback and resolve failing checks before merging.
