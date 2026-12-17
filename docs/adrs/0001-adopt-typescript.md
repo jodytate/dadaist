@@ -19,12 +19,13 @@ Three approaches were considered.
 - **JavaScript** retains the existing implementation and requires no
   compilation step. It provides limited static verification of the
   relationships between transformations.
-- **JavaScript with JSDoc and static type checking** provides substantial
-  type safety while retaining executable JavaScript source. More complex
-  type definitions may increase the documentation and maintenance burden.
+- **JavaScript with [JSDoc][jsdoc] and [static type checking][check-js]**
+  provides substantial type safety while retaining executable JavaScript
+  source. More complex type definitions may increase the documentation
+  and maintenance burden.
 - **TypeScript** expresses type contracts directly in the implementation
-  and supports declaration generation, at the cost of an additional build
-  step.
+  and supports [declaration generation][declaration], at the cost of an
+  additional build step.
 
 ## Decision
 
@@ -32,7 +33,7 @@ Dadaist will remain a JavaScript library for writers, implemented in
 TypeScript.
 
 TypeScript is preferred because its native type syntax provides a concise
-way to express and maintain the contracts of individual transformations
+way to express and maintain the [contracts of individual transformations][generics]
 as the library grows.
 
 Dadaist will distribute compiled JavaScript and TypeScript declarations.
@@ -57,3 +58,8 @@ Type checking does not replace runtime validation or automated testing.
 
 Migration strategy, compiler configuration, build tooling, package
 distribution, and continuous integration will be addressed separately.
+
+[jsdoc]: https://jsdoc.app/tags-type
+[check-js]: https://www.typescriptlang.org/tsconfig/checkJs.html
+[declaration]: https://www.typescriptlang.org/tsconfig/declaration.html
+[generics]: https://www.typescriptlang.org/docs/handbook/2/functions.html#generic-functions
