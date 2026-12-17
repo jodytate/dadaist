@@ -1,13 +1,18 @@
 #!/usr/bin/env node
 
-const fs = require('fs');
-const os = require('os');
-const path = require('path');
-const { Command } = require('commander');
-const sw = require('stopword');
-const { cutShakeGently } = require('../index.js');
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { Command } from 'commander';
+import { removeStopwords } from 'stopword';
+import { cutShakeGently } from '../index.js';
 
-function runDada(options = {}) {
+interface Options {
+  file: string;
+  cwd?: string;
+}
+
+function runDada(options: Options) {
   const { file, cwd = process.cwd() } = options;
   const date = new Date();
   const formattedDate = date.toLocaleString();
@@ -17,26 +22,18 @@ function runDada(options = {}) {
     date.getFullYear()
   ].join('');
 
-  const dadaist = function dadaist(array) {
-    const output = [];
-    array.forEach(function(chunk) {
-      output.push(chunk);
-    });
-    return output.join(' ');
-  };
-
   const inputFile = path.resolve(cwd, file);
   const input = fs.readFileSync(inputFile, 'utf8');
   const splitUp = input.match(/\S+/g) || [];
-  const stopFiltered = sw.removeStopwords(splitUp);
+  const stopFiltered = removeStopwords(splitUp);
   const shuffled = cutShakeGently(stopFiltered);
-  const newDadaist = dadaist(shuffled);
+  const newDadaist = shuffled.join(' ');
 
   const outputDirectory = path.join(cwd, 'outputs');
   fs.mkdirSync(outputDirectory, { recursive: true });
   const outputNumber = fs.readdirSync(outputDirectory)
     .map((fileName) => fileName.match(new RegExp(`^output-${dateStamp}-(\\d+)\\.txt$`)))
-    .filter(Boolean)
+    .filter(match => match !== null)
     .reduce((highestNumber, match) => Math.max(highestNumber, Number(match[1])), 0) + 1;
   const outputFile = path.join(outputDirectory, `output-${dateStamp}-${outputNumber}.txt`);
   const prependText = `${formattedDate} ${os.EOL} ${os.EOL}`;
@@ -58,11 +55,11 @@ if (require.main === module) {
     .name('dadaist')
     .description('Generate Dadaist poetry from a text file')
     .requiredOption('-f, --file <path>', 'Path to the source text file')
-    .action((options) => {
+    .action((options: Options) => {
       runDada({ file: options.file, cwd: process.cwd() });
     });
 
   program.parse(process.argv);
 }
 
-module.exports = { runDada };
+export = { runDada };

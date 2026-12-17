@@ -1,4 +1,4 @@
-function cutShakeGently(array, random = Math.random) {
+function cutShakeGently<T>(array: readonly T[], random: () => number = Math.random): T[] {
   if (!Array.isArray(array)) {
     throw new TypeError('cutShakeGently expects an array');
   }
@@ -16,4 +16,4 @@ function cutShakeGently(array, random = Math.random) {
   return shuffled;
 }
 
-module.exports = cutShakeGently;
+export = cutShakeGently;

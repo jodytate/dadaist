@@ -5,7 +5,7 @@ const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
 
-const cli = require.resolve('../bin/dadaist.js');
+const cli = require.resolve('../dist/bin/dadaist.js');
 
 function workspace(t) {
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'dadaist-'));
