@@ -1,24 +1,22 @@
-# Architecture Decision Records
+# ADRs
 
-An Architecture Decision Record (ADR) explains a significant technical choice
-and the reasoning behind it. Dadaist keeps these records so readers can trace
-how its design evolves.
+ADR is short for *Architecture Decision Record*. This project uses ADRs to
+keep track of key decisions about Dadaist’s design and the reasons behind them.
 
-For example, [ADR-0001](0001-adopt-typescript.md) explains why Dadaist will
-use TypeScript internally while keeping its tutorials and examples in JavaScript.
+For example, [the first ADR](0001-adopt-typescript.md) explains why Dadaist
+will use TypeScript for the library and JavaScript for the examples.
 
-## How to read an ADR
+Each ADR answers a few questions.
 
-- **Title** — A short description of the decision.
-- **Status** — Whether the decision is accepted or superseded.
-- **Date** — When the project owner approved the decision.
-- **Context** — The problem, constraints, and alternatives considered.
-- **Decision** — The chosen approach and why it was preferred.
-- **Consequences** — The benefits, costs, and limitations of that choice.
+- **Title** — What’s the decision about?
+- **Status** — Is the decision still in effect, or has another one replaced it?
+- **Date** — When was it approved?
+- **Context** — What prompted the decision? What were the options?
+- **Decision** — What was decided and why?
+- **Consequences** — What does that choice make easier or harder?
 
-Records are numbered sequentially, starting at `0001`. When one decision
-replaces another, both records remain available and link to each other.
+ADRs are numbered in order, starting with `0001`. When a decision changes,
+the original ADR stays in this folder, marked as superseded. Each record
+links to the other.
 
-## Further reading
-
-Michael Nygard, [Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions), 2011.
+For more on ADRs, see Michael Nygard’s [Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions).
