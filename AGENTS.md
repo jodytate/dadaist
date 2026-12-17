@@ -31,6 +31,16 @@ experimental writers.
   demonstrations, and documentation. Obtain approval before introducing
   AI-generated creative writing.
 
+## Architecture decisions
+
+- Keep proposed ADRs in ChatGPT until the project owner approves the text
+  and hands it to Codex. Submit the accepted record in a documentation-only
+  PR using the [ADR format](docs/adrs/README.md) and approval date.
+- Use the next four-digit number and a lowercase, hyphenated title in
+  `docs/adrs/`. Never reuse a number.
+- When replacing a decision, mark the previous ADR as superseded and link
+  both records in the same PR. Preserve the original file, date, and reasoning.
+
 ## Approval
 
 Get explicit approval before adding dependencies, changing the public API,
