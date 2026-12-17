@@ -25,6 +25,15 @@ test('produces a permutation of the input', () => {
   assert.deepEqual([...result].sort(), [...input].sort());
 });
 
+test('preserves repeated values without changing the input', () => {
+  const input = ['red', 'blue', 'red', 'blue', 'red'];
+  const original = [...input];
+  const result = cutShakeGently(input);
+
+  assert.deepEqual(input, original);
+  assert.deepEqual(result.toSorted(), original.toSorted());
+});
+
 test('rejects a non-array input', () => {
   assert.throws(() => cutShakeGently('not an array'), {
     name: 'TypeError',
