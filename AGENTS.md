@@ -85,18 +85,29 @@ or publishing to npm.
 
 ## GitHub Flow
 
-- Start each change on a short-lived, descriptive branch from the latest
-  `main`. This includes documentation edits.
+- Before branching, find or create an issue and agree with the owner on
+  the acceptance criteria and approach. This applies to documentation too.
+- If a step was skipped or needs an exception, flag it to the owner and
+  explain why before proceeding.
+- Create a short-lived branch from the latest `main`. Include the issue
+  number in a descriptive name such as `docs/24-github-flow`.
 - Make atomic commits. Review the diff and run relevant checks before
   opening a pull request.
 - In commit message bodies, use brief references and direct links to issues,
   ADRs, documentation, or implementations that informed the change. Full MLA
   citations are optional. Routine changes need citations only when they
   rely on external material.
-- Use a pull request for every merge into `main`. Summarize the change,
-  verification, significant decisions, and AI contributions.
+- Use a pull request for every merge into `main`. Keep each PR focused on
+  one logical change. Link the issue in the PR description and use a closing
+  keyword such as `Closes #<issue-number>` when the PR resolves it.
+- Summarize the change, verification, significant decisions, and AI
+  contributions. Ask the owner to review the PR manually.
 - Address review feedback and resolve failing checks before merging.
-  Delete merged branches with approval.
+  Wait for explicit approval to merge.
+- Use GitHub’s **Rebase and merge** to preserve atomic commits and their
+  attribution in a linear history. If that option is unavailable, stop
+  and consult the owner before using another method.
+- Delete merged branches only with explicit approval.
 
 ## AI attribution
 
