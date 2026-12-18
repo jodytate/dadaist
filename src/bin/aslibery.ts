@@ -12,7 +12,7 @@ interface Options {
   removeStopwords?: boolean;
 }
 
-function runDada(options: Options) {
+function runAslibery(options: Options) {
   const { file, cwd = process.cwd() } = options;
   const date = new Date();
   const formattedDate = date.toLocaleString();
@@ -55,9 +55,9 @@ if (require.main === module) {
     .description('Shuffle every word in a text file by default, including repeated words')
     .requiredOption('-f, --file <path>', 'Path to the source text file')
     .option('--remove-stopwords', 'Remove common English words before shuffling')
-    .action(runDada);
+    .action(runAslibery);
 
   program.parse(process.argv);
 }
 
-export = { runDada };
+export = { runAslibery };
