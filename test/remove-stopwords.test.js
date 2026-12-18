@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const { removeStopwords } = require('dadaist');
+const { removeStopwords } = require('aslibery');
 
 test('removes English stop words while preserving order, spelling and repetitions', () => {
   const words = Object.freeze(['The', 'red', 'Blue', 'and', 'red', 'the,']);

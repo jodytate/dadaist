@@ -1,12 +1,12 @@
-# Dadaist
+# Aslibery
 
-Dadaist is a collection of experimental writing tools that draw on techniques
+Aslibery is a collection of experimental writing tools that draw on techniques
 from Dadaism and other literary movements. Its primary audience is poets and
 experimental writers.
 
 ## Principles
 
-- Make it easy to understand what Dadaist does and try it for the first time.
+- Make it easy to understand what Aslibery does and try it for the first time.
 - Add dependencies, abstractions, or documentation only when they serve
   a demonstrated need.
 - Credit historical sources and distinguish original techniques from
@@ -28,7 +28,7 @@ experimental writers.
   straightforward custom implementation. Choose a package only if it offers
   a meaningful advantage that justifies the added complexity.
 - Consider security, active maintenance, community adoption, documentation,
-  licensing, and compatibility with Dadaist.
+  licensing, and compatibility with Aslibery.
 - Review transitive dependencies and known vulnerabilities before adding
   a package.
 - Avoid abandoned packages and those that duplicate existing functionality.
@@ -37,9 +37,9 @@ experimental writers.
 ## Documentation
 
 - Write public documentation, including ADRs, for people who want to use
-  Dadaist, understand how it works, contribute to it, or learn how it was built.
+  Aslibery, understand how it works, contribute to it, or learn how it was built.
 - Use clear, conversational language. Follow the tone of the
-  [ADR README](docs/adrs/README.md). Keep the focus on Dadaist and use
+  [ADR README](docs/adrs/README.md). Keep the focus on Aslibery and use
   personal pronouns sparingly.
 - Keep agent instructions in `AGENTS.md`.
 - Review each document for clarity and relevance to its readers. Cut jargon,

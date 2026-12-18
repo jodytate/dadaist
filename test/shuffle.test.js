@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const dada = require('dadaist');
+const dada = require('aslibery');
 const { cutShakeGently } = dada;
 
 test('returns a shuffled copy without mutating the input', () => {

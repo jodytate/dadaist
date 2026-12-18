@@ -5,10 +5,10 @@ const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
 
-const cli = require.resolve('../dist/bin/dadaist.js');
+const cli = require.resolve('../dist/bin/aslibery.js');
 
 function workspace(t) {
-  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'dadaist-'));
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'aslibery-'));
   t.after(() => fs.rmSync(cwd, { recursive: true, force: true }));
   return cwd;
 }

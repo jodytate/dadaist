@@ -26,7 +26,7 @@ function runDada(options: Options) {
   const input = fs.readFileSync(inputFile, 'utf8');
   const words = input.match(/\S+/g) || [];
   const shuffled = cutShakeGently(options.removeStopwords ? removeStopwords(words) : words);
-  const newDadaist = shuffled.join(' ');
+  const shuffledText = shuffled.join(' ');
 
   const outputDirectory = path.join(cwd, 'outputs');
   fs.mkdirSync(outputDirectory, { recursive: true });
@@ -37,7 +37,7 @@ function runDada(options: Options) {
   const outputFile = path.join(outputDirectory, `output-${dateStamp}-${outputNumber}.txt`);
   const prependText = `${formattedDate} ${os.EOL} ${os.EOL}`;
 
-  fs.writeFile(outputFile, prependText + newDadaist, 'utf8', (error) => {
+  fs.writeFile(outputFile, prependText + shuffledText, 'utf8', (error) => {
     if (error) {
       console.error(error);
       process.exitCode = 1;
@@ -51,7 +51,7 @@ if (require.main === module) {
   const program = new Command();
 
   program
-    .name('dadaist')
+    .name('aslibery')
     .description('Shuffle every word in a text file by default, including repeated words')
     .requiredOption('-f, --file <path>', 'Path to the source text file')
     .option('--remove-stopwords', 'Remove common English words before shuffling')

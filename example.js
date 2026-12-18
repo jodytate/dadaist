@@ -1,4 +1,4 @@
-const dada = require('dadaist');
+const dada = require('aslibery');
 
 const words = [
   'a', 'newspaper', 'cuts', 'the', 'poem', 'into', 'shards', 'of', 'chance'

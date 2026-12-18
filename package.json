@@ -1,7 +1,7 @@
 {
-  "name": "dadaist",
+  "name": "aslibery",
   "version": "1.0.0",
-  "description": "Create dadaist text.",
+  "description": "JavaScript tools for experimental writing.",
   "main": "dist/index.js",
   "exports": {
     ".": {
@@ -14,7 +14,7 @@
     }
   },
   "bin": {
-    "dadaist": "dist/bin/dadaist.js"
+    "aslibery": "dist/bin/aslibery.js"
   },
   "files": [
     "dist",
@@ -33,6 +33,8 @@
   "author": "Jody Tate <jody@josephtate.com> (http://josephtate.com)",
   "license": "MIT",
   "keywords": [
+    "aslibery",
+    "experimental-writing",
     "dada",
     "dadaist",
     "shuffle",
@@ -42,11 +44,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jodytate/dadaist.git"
+    "url": "git+https://github.com/jodytate/aslibery.git"
   },
-  "homepage": "https://github.com/jodytate/dadaist",
+  "homepage": "https://github.com/jodytate/aslibery",
   "bugs": {
-    "url": "https://github.com/jodytate/dadaist/issues"
+    "url": "https://github.com/jodytate/aslibery/issues"
   },
   "dependencies": {
     "commander": "^12.1.0",
