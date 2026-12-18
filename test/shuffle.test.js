@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const dada = require('aslibery');
-const { cutShakeGently } = dada;
+const aslibery = require('aslibery');
+const { cutShakeGently } = aslibery;
 
 test('returns a shuffled copy without mutating the input', () => {
   const input = ['a', 'b', 'c', 'd'];
