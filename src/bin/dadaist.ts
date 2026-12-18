@@ -4,12 +4,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { Command } from 'commander';
-import { removeStopwords } from 'stopword';
-import { cutShakeGently } from '../index.js';
+import { cutShakeGently, removeStopwords } from '../index.js';
 
 interface Options {
   file: string;
   cwd?: string;
+  removeStopwords?: boolean;
 }
 
 function runDada(options: Options) {
@@ -24,9 +24,8 @@ function runDada(options: Options) {
 
   const inputFile = path.resolve(cwd, file);
   const input = fs.readFileSync(inputFile, 'utf8');
-  const splitUp = input.match(/\S+/g) || [];
-  const stopFiltered = removeStopwords(splitUp);
-  const shuffled = cutShakeGently(stopFiltered);
+  const words = input.match(/\S+/g) || [];
+  const shuffled = cutShakeGently(options.removeStopwords ? removeStopwords(words) : words);
   const newDadaist = shuffled.join(' ');
 
   const outputDirectory = path.join(cwd, 'outputs');
@@ -53,11 +52,10 @@ if (require.main === module) {
 
   program
     .name('dadaist')
-    .description('Generate Dadaist poetry from a text file')
+    .description('Shuffle every word in a text file by default, including repeated words')
     .requiredOption('-f, --file <path>', 'Path to the source text file')
-    .action((options: Options) => {
-      runDada({ file: options.file, cwd: process.cwd() });
-    });
+    .option('--remove-stopwords', 'Remove common English words before shuffling')
+    .action(runDada);
 
   program.parse(process.argv);
 }

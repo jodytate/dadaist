@@ -19,9 +19,9 @@ function run(cwd, ...args) {
   return result;
 }
 
-function generate(cwd, input) {
+function generate(cwd, input, ...args) {
   fs.writeFileSync(path.join(cwd, 'input.txt'), input);
-  const { status, stderr } = run(cwd, '--file', 'input.txt');
+  const { status, stderr } = run(cwd, '--file', 'input.txt', ...args);
   assert.equal(status, 0, stderr);
   const outputs = path.join(cwd, 'outputs');
   return fs.readdirSync(outputs).map(name => path.join(outputs, name));
@@ -33,17 +33,19 @@ function readOutputWords(file) {
   return lines.join(' ').match(/\S+/g) || [];
 }
 
-for (const [description, input, expected] of [
-  ['removes stop words and preserves repeated words',
-    'red the red blue and red', ['blue', 'red', 'red', 'red']],
-  ['handles input containing only stop words', 'the and', []],
-  ['handles empty input', '', []]
+for (const [description, input, all, filtered] of [
+  ['repeated words', 'red the red blue and red the',
+    ['and', 'blue', 'red', 'red', 'red', 'the', 'the'], ['blue', 'red', 'red', 'red']],
+  ['only stop words', 'the and', ['and', 'the'], []],
+  ['empty input', '', [], []]
 ]) {
-  test(description, t => {
-    const files = generate(workspace(t), input);
-    assert.equal(files.length, 1);
-    assert.deepEqual(readOutputWords(files[0]).sort(), expected);
-  });
+  for (const [args, expected] of [[[], all], [['--remove-stopwords'], filtered]]) {
+    test(`${args[0] || 'default'} with ${description}`, t => {
+      const files = generate(workspace(t), input, ...args);
+      assert.equal(files.length, 1);
+      assert.deepEqual(readOutputWords(files[0]).sort(), expected);
+    });
+  }
 }
 
 test('a second run preserves the first file and writes a new one', t => {
