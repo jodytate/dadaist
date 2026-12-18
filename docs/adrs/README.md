@@ -1,9 +1,9 @@
 # ADRs
 
 ADR is short for *Architecture Decision Record*. This project uses ADRs to
-keep track of key decisions about Dadaist’s design and the reasons behind them.
+keep track of key decisions about Aslibery’s design and the reasons behind them.
 
-For example, [the first ADR](0001-adopt-typescript.md) explains why Dadaist
+For example, [the first ADR](0001-adopt-typescript.md) explains why Aslibery
 will use TypeScript for the library and JavaScript for the examples.
 
 Each ADR answers a few questions.
