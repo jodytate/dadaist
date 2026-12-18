@@ -14,13 +14,23 @@ npm install dadaist
 ## Library usage
 
 ```js
-const { cutShakeGently } = require('dadaist');
+const { cutShakeGently, removeStopwords } = require('dadaist');
 
 const words = ['a', 'newspaper', 'cuts', 'the', 'poem', 'into', 'shards'];
 const shuffled = cutShakeGently(words);
 
 console.log(shuffled.join(' '));
+
+// Variation without common English words
+const filtered = removeStopwords(words);
+const variation = cutShakeGently(filtered);
+console.log(variation.join(' '));
 ```
+
+`removeStopwords(words)` returns a new array and leaves the original unchanged.
+It keeps the order and repetitions of the remaining words. The English filter
+ignores capitalization but keeps punctuation attached, so it removes `The`
+and keeps `the,`.
 
 ## CLI usage
 
@@ -28,7 +38,16 @@ console.log(shuffled.join(' '));
 npx dadaist --file ./input.txt
 ```
 
-This reads the text file, removes stop words, shuffles the remaining terms, and writes the resulting poem to an `outputs/` directory.
+Following Tristan Tzara’s instructions below, Dadaist now shuffles every
+word by default, including repeated words and common words like *the* and
+*and*. It splits the text on whitespace and saves the result in `outputs/`.
+
+For a variation that removes common English words before shuffling, use
+`--remove-stopwords`. This restores the previous CLI behavior.
+
+```bash
+npx dadaist --file ./input.txt --remove-stopwords
+```
 
 ## Source of the Technique
 
