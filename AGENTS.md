@@ -19,6 +19,12 @@ experimental writers.
 - Distinguish documented facts from assumptions and engineering judgments.
 - Keep changes focused. Avoid unrelated refactoring.
 - Keep literary transformations independent of file handling and user interfaces.
+- When a transformation takes an array and returns an array, return a new
+  array and leave the input unchanged, even when the contents are identical.
+- Design each transformation to work independently and make it easy to pass
+  its output to another compatible transformation.
+- Document what each transformation preserves, what it can change, and
+  which aspects depend on chance.
 - Write and run tests appropriate to the change. Explain what you verified
   and flag anything you couldn't check.
 
