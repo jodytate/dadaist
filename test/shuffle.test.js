@@ -1,49 +1,33 @@
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const test = require('node:test');
-const aslibery = require('aslibery');
-const { cutShakeGently } = aslibery;
+const { cutShakeGently } = require('aslibery');
 
-test('returns a shuffled copy without mutating the input', () => {
-  const input = ['a', 'b', 'c', 'd'];
-  const result = cutShakeGently(input, () => 0);
-
-  assert.deepEqual(result, ['b', 'c', 'd', 'a']);
-  assert.deepEqual(input, ['a', 'b', 'c', 'd']);
-  assert.notStrictEqual(result, input);
+test('shuffles individual words and standalone punctuation, keeping attached punctuation', t => {
+  t.mock.method(Math, 'random', () => 0);
+  assert.equal(cutShakeGently('  years\tago  --\nnever '), 'ago -- never years');
+  assert.equal(cutShakeGently('Call me Ishmael.'), 'me Ishmael. Call');
 });
 
-test('returns empty and single-item arrays unchanged', () => {
-  assert.deepEqual(cutShakeGently([]), []);
-  assert.deepEqual(cutShakeGently(['only']), ['only']);
+test('handles empty text, whitespace and single words', () => {
+  assert.equal(cutShakeGently(''), '');
+  assert.equal(cutShakeGently(' \t\r\n'), '');
+  assert.equal(cutShakeGently('  Ishmael.\n'), 'Ishmael.');
 });
 
-test('produces a permutation of the input', () => {
-  const input = ['one', 'two', 'three', 'four'];
-  const result = cutShakeGently(input);
-
-  assert.equal(result.length, input.length);
-  assert.deepEqual([...result].sort(), [...input].sort());
+test('preserves every occurrence from input.txt and joins with single spaces', () => {
+  const text = fs.readFileSync(path.join(__dirname, '../input.txt'), 'utf8');
+  const result = cutShakeGently(text);
+  assert.equal(typeof result, 'string');
+  assert.deepEqual(result.split(' ').sort(), text.match(/\S+/g).sort());
 });
 
-test('preserves repeated values without changing the input', () => {
-  const input = ['red', 'blue', 'red', 'blue', 'red'];
-  const original = [...input];
-  const result = cutShakeGently(input);
-
-  assert.deepEqual(input, original);
-  assert.deepEqual(result.toSorted(), original.toSorted());
-});
-
-test('rejects a non-array input', () => {
-  assert.throws(() => cutShakeGently('not an array'), {
-    name: 'TypeError',
-    message: 'cutShakeGently expects an array'
-  });
-});
-
-test('rejects a non-function random generator', () => {
-  assert.throws(() => cutShakeGently([], 42), {
-    name: 'TypeError',
-    message: 'cutShakeGently expects a random function'
-  });
+test('rejects non-string input, including arrays of words', () => {
+  for (const input of [null, undefined, 42, ['Call', 'me', 'Ishmael.']]) {
+    assert.throws(() => cutShakeGently(input), {
+      name: 'TypeError',
+      message: 'cutShakeGently expects a string'
+    });
+  }
 });
