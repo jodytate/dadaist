@@ -21,9 +21,6 @@ const text = 'Take a newspaper. Take a pair of scissors.';
 console.log(cutShakeGently(text));
 ```
 
-If you previously passed an array, use `cutShakeGently(words.join(' '))`
-and use the returned string directly.
-
 `removeStopwords(words)` returns a new array and leaves the original unchanged.
 It keeps the order and repetitions of the remaining words. The English filter
 ignores capitalization but keeps punctuation attached, so it removes `The`
