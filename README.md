@@ -21,10 +21,10 @@ const text = 'Take a newspaper. Take a pair of scissors.';
 console.log(cutShakeGently(text));
 ```
 
-`removeStopwords(words)` returns a new array and leaves the original unchanged.
-It keeps the order and repetitions of the remaining words. The English filter
-ignores capitalization but keeps punctuation attached, so it removes `The`
-and keeps `the,`.
+`removeStopwords(words)` removes English [stop words](https://en.wikipedia.org/wiki/Stop_word)
+such as *the* and *and*, ignoring capitalization but preserving punctuation.
+It removes `The` but keeps `the,`. It returns a new array and leaves the original
+unchanged, preserving the order and repetitions of the remaining words.
 
 ## CLI usage
 
