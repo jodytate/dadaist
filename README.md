@@ -10,18 +10,43 @@ npm install aslibery
 
 ## Library usage
 
+### cutShakeGently
+
+Following [Tristan Tzara’s instructions](#source-of-the-technique), `cutShakeGently(text)`
+cuts a string into words, shuffles them, and returns a string.
+
+```js
+const { cutShakeGently } = require('aslibery');
+
+// Tristan Tzara, “To Make a Dadaist Poem” (see README).
+const text = 'Take a newspaper. Take a pair of scissors.';
+console.log(cutShakeGently(text));
+```
+
+Each word goes into the shuffle as many times as it appears. In the example,
+both copies of `Take` and both copies of `a` stay in the text. The order depends
+on chance and can occasionally stay the same.
+
+Spaces, tabs, and line breaks mark the cuts. Capitalization and punctuation
+stay intact. The period in `scissors.` travels with the word, while a standalone
+`--` moves as one piece on its own. The result uses single spaces between pieces,
+so the original line and paragraph breaks disappear. Empty or whitespace-only
+text returns an empty string.
+
+**Upgrading from the array API** — If you have an array of words, call
+`cutShakeGently(words.join(' '))`. The result is already a string, so remove
+any final `.join(' ')`. Passing an array directly throws a `TypeError`.
+The optional random function argument has also been removed.
+
+### Variation without common English words
+
 ```js
 const { cutShakeGently, removeStopwords } = require('aslibery');
 
-const words = ['a', 'newspaper', 'cuts', 'the', 'poem', 'into', 'shards'];
-const shuffled = cutShakeGently(words);
-
-console.log(shuffled.join(' '));
-
-// Variation without common English words
+const text = 'Take a newspaper. Take a pair of scissors.';
+const words = text.match(/\S+/g) || [];
 const filtered = removeStopwords(words);
-const variation = cutShakeGently(filtered);
-console.log(variation.join(' '));
+console.log(cutShakeGently(filtered.join(' ')));
 ```
 
 `removeStopwords(words)` returns a new array and leaves the original unchanged.
@@ -35,9 +60,8 @@ and keeps `the,`.
 npx aslibery --file ./input.txt
 ```
 
-Following Tristan Tzara’s instructions below, Aslibery now shuffles every
-word by default, including repeated words and common words like *the* and
-*and*. It splits the text on whitespace and saves the result in `outputs/`.
+The CLI reads the file as UTF-8, passes the text to `cutShakeGently`, and
+saves a new timestamped text file in `outputs/`. The original file stays intact.
 
 For a variation that removes common English words before shuffling, use
 `--remove-stopwords`. This restores the previous CLI behavior.

@@ -1,10 +1,5 @@
-const aslibery = require('aslibery');
+const { cutShakeGently } = require('aslibery');
 
-const words = [
-  'a', 'newspaper', 'cuts', 'the', 'poem', 'into', 'shards', 'of', 'chance'
-];
-
-const shuffled = aslibery.cutShakeGently(words);
-
-console.log('Original:', words.join(' '));
-console.log('Shuffled:', shuffled.join(' '));
+// Tristan Tzara, “To Make a Dadaist Poem” (see README).
+const text = 'Take a newspaper. Take a pair of scissors.';
+console.log(cutShakeGently(text));
