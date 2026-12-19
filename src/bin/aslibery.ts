@@ -24,9 +24,10 @@ function runAslibery(options: Options) {
 
   const inputFile = path.resolve(cwd, file);
   const input = fs.readFileSync(inputFile, 'utf8');
-  const words = input.match(/\S+/g) || [];
-  const shuffled = cutShakeGently(options.removeStopwords ? removeStopwords(words) : words);
-  const shuffledText = shuffled.join(' ');
+  const text = options.removeStopwords
+    ? removeStopwords(input.match(/\S+/g) || []).join(' ')
+    : input;
+  const shuffledText = cutShakeGently(text);
 
   const outputDirectory = path.join(cwd, 'outputs');
   fs.mkdirSync(outputDirectory, { recursive: true });
